@@ -1,0 +1,124 @@
+Experiment 3 - EXPECTED OUTPUT (produced on a test SQL engine; MySQL / Oracle must show the same values)
+================================================================================
+-- Step 2: Verify the tables contain data
+Product_ID | Product_Name | Category    | Brand   
+-----------+--------------+-------------+---------
+101        | Laptop       | Electronics | Dell    
+102        | Smartphone   | Electronics | Samsung 
+103        | Headphones   | Accessories | Sony    
+104        | Keyboard     | Accessories | Logitech
+105        | Monitor      | Electronics | LG      
+(5 rows)
+
+-- Step 2: Verify the tables contain data
+Customer_ID | Customer_Name | Gender | Age
+------------+---------------+--------+----
+201         | Rahul Sharma  | Male   | 24 
+202         | Priya Patel   | Female | 28 
+203         | Amit Kumar    | Male   | 31 
+204         | Sneha Joshi   | Female | 26 
+205         | Rohan Mehta   | Male   | 35 
+(5 rows)
+
+-- Step 2: Verify the tables contain data
+Time_ID | Date       | Month    | Quarter | Year
+--------+------------+----------+---------+-----
+301     | 2026-01-15 | January  | Q1      | 2026
+302     | 2026-02-10 | February | Q1      | 2026
+303     | 2026-03-12 | March    | Q1      | 2026
+304     | 2026-04-20 | April    | Q2      | 2026
+305     | 2026-05-25 | May      | Q2      | 2026
+(5 rows)
+
+-- Step 2: Verify the tables contain data
+Location_ID | City      | State       | Region
+------------+-----------+-------------+-------
+401         | Mumbai    | Maharashtra | West  
+402         | Delhi     | Delhi       | North 
+403         | Bengaluru | Karnataka   | South 
+404         | Ahmedabad | Gujarat     | West  
+405         | Kolkata   | West Bengal | East  
+(5 rows)
+
+-- Step 2: Verify the tables contain data
+Sales_ID | Product_ID | Customer_ID | Time_ID | Location_ID | Quantity | Sales_Amount | Discount | Profit
+---------+------------+-------------+---------+-------------+----------+--------------+----------+-------
+1        | 101        | 201         | 301     | 401         | 2        | 120000       | 5000     | 20000 
+2        | 102        | 202         | 302     | 402         | 1        | 45000        | 2000     | 10000 
+3        | 103        | 203         | 303     | 403         | 3        | 15000        | 500      | 4000  
+4        | 104        | 204         | 304     | 404         | 5        | 10000        | 300      | 2500  
+5        | 105        | 205         | 305     | 405         | 2        | 50000        | 1000     | 12000 
+6        | 101        | 202         | 301     | 402         | 1        | 60000        | 2500     | 10000 
+7        | 102        | 203         | 302     | 401         | 2        | 90000        | 3000     | 18000 
+8        | 103        | 204         | 303     | 404         | 4        | 20000        | 700      | 5000  
+9        | 104        | 205         | 304     | 403         | 3        | 6000         | 200      | 1500  
+10       | 105        | 201         | 305     | 405         | 1        | 25000        | 500      | 7000  
+(10 rows)
+
+-- Step 3: SLICE - sales for January 2026 only (one dimension fixed: Time)
+Sales_ID | Product_Name | Month   | Quantity | Sales_Amount
+---------+--------------+---------+----------+-------------
+1        | Laptop       | January | 2        | 120000      
+6        | Laptop       | January | 1        | 60000       
+(2 rows)
+
+-- Step 4: DICE - Electronics products in Maharashtra (two dimensions fixed: Product, Location)
+Product_Name | Customer_Name | Gender | State       | Sales_Amount
+-------------+---------------+--------+-------------+-------------
+Laptop       | Rahul Sharma  | Male   | Maharashtra | 120000      
+Smartphone   | Amit Kumar    | Male   | Maharashtra | 90000       
+(2 rows)
+
+-- Step 5: ROLLUP - state-wise total sales (NULL row = grand total)
+State       | Total_Sales
+------------+------------
+Delhi       | 105000     
+Gujarat     | 30000      
+Karnataka   | 21000      
+Maharashtra | 210000     
+West Bengal | 75000      
+NULL        | 441000     
+(6 rows)
+
+-- Step 6: DRILL-DOWN - city-wise sales for Maharashtra
+State       | City   | Total_Sales
+------------+--------+------------
+Maharashtra | Mumbai | 210000     
+(1 rows)
+
+-- Step 7: PIVOT - Product Category vs Gender (conditional aggregation)
+Category    | Male   | Female
+------------+--------+-------
+Accessories | 21000  | 30000 
+Electronics | 285000 | 105000
+(2 rows)
+
+-- a) Highest sales category
+Category    | Sales 
+------------+-------
+Electronics | 390000
+(1 rows)
+
+-- b) City with maximum revenue
+City   | Revenue
+-------+--------
+Mumbai | 210000 
+(1 rows)
+
+-- c) Customer with highest purchases
+Customer_Name | Purchases
+--------------+----------
+Rahul Sharma  | 145000   
+(1 rows)
+
+-- d) Month with highest sales
+Month   | Sales 
+--------+-------
+January | 180000
+(1 rows)
+
+-- e) Best performing region
+Region | Sales 
+-------+-------
+West   | 240000
+(1 rows)

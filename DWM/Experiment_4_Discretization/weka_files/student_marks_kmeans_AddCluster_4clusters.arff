@@ -1,0 +1,42 @@
+@relation 'discretization_student_dataset-weka.filters.unsupervised.attribute.AddCluster-Wweka.clusterers.SimpleKMeans -init 0 -max-candidates 100 -periodic-pruning 10000 -min-density 2.0 -t1 -1.25 -t2 -1.0 -N 4 -A \"weka.core.EuclideanDistance -R first-last\" -I 500 -num-slots 1 -S 10-I1,2,4-6'
+
+@attribute Student_ID numeric
+@attribute Age numeric
+@attribute Marks numeric
+@attribute Attendance_Percent numeric
+@attribute Study_Hours_Per_Week numeric
+@attribute Department {CSE,IT,ECE}
+@attribute cluster {cluster1,cluster2,cluster3,cluster4}
+
+@data
+
+1,18,35,65,5,CSE,cluster1
+2,19,42,70,6,IT,cluster1
+3,20,48,72,7,CSE,cluster1
+4,18,51,75,8,ECE,cluster1
+5,21,56,78,9,IT,cluster1
+6,19,61,80,10,CSE,cluster2
+7,20,65,82,11,ECE,cluster2
+8,22,69,85,12,CSE,cluster2
+9,18,72,88,13,IT,cluster2
+10,21,76,90,14,ECE,cluster3
+11,19,81,92,15,CSE,cluster3
+12,20,85,95,16,IT,cluster3
+13,23,91,68,6,ECE,cluster4
+14,18,44,73,8,CSE,cluster1
+15,22,58,77,10,IT,cluster2
+16,21,63,81,12,ECE,cluster2
+17,19,71,84,14,CSE,cluster2
+18,20,78,87,16,IT,cluster3
+19,24,88,91,18,ECE,cluster4
+20,18,94,94,20,CSE,cluster4
+21,21,39,69,7,IT,cluster1
+22,22,47,74,9,ECE,cluster1
+23,19,53,79,11,CSE,cluster1
+24,20,67,83,13,IT,cluster2
+25,23,74,86,15,ECE,cluster3
+26,18,83,89,17,CSE,cluster3
+27,22,89,93,19,IT,cluster4
+28,21,96,96,21,ECE,cluster4
+29,19,55,71,8,CSE,cluster1
+30,20,70,76,12,IT,cluster2

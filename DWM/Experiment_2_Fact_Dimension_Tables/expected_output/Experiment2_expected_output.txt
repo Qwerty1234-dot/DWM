@@ -1,0 +1,134 @@
+Experiment 2 - EXPECTED OUTPUT (produced on a test SQL engine; MySQL / Oracle must show the same values)
+================================================================================
+-- Step 5: Display dimension tables
+Product_ID | Product_Name | Category    | Brand   
+-----------+--------------+-------------+---------
+101        | Laptop       | Electronics | Dell    
+102        | Smartphone   | Electronics | Samsung 
+103        | Headphones   | Accessories | Sony    
+104        | Keyboard     | Accessories | Logitech
+105        | Monitor      | Electronics | LG      
+(5 rows)
+
+-- Step 5: Display dimension tables
+Customer_ID | Customer_Name | Gender | Age
+------------+---------------+--------+----
+201         | Rahul Sharma  | Male   | 24 
+202         | Priya Patel   | Female | 28 
+203         | Amit Kumar    | Male   | 31 
+204         | Sneha Joshi   | Female | 26 
+205         | Rohan Mehta   | Male   | 35 
+(5 rows)
+
+-- Step 5: Display dimension tables
+Time_ID | Date       | Month    | Quarter | Year
+--------+------------+----------+---------+-----
+301     | 2026-01-15 | January  | Q1      | 2026
+302     | 2026-02-10 | February | Q1      | 2026
+303     | 2026-03-12 | March    | Q1      | 2026
+304     | 2026-04-20 | April    | Q2      | 2026
+305     | 2026-05-25 | May      | Q2      | 2026
+(5 rows)
+
+-- Step 5: Display dimension tables
+Location_ID | City      | State       | Region
+------------+-----------+-------------+-------
+401         | Mumbai    | Maharashtra | West  
+402         | Delhi     | Delhi       | North 
+403         | Bengaluru | Karnataka   | South 
+404         | Ahmedabad | Gujarat     | West  
+405         | Kolkata   | West Bengal | East  
+(5 rows)
+
+-- Step 6: Display fact table
+Sales_ID | Product_ID | Customer_ID | Time_ID | Location_ID | Quantity | Sales_Amount | Discount | Profit
+---------+------------+-------------+---------+-------------+----------+--------------+----------+-------
+1        | 101        | 201         | 301     | 401         | 2        | 120000       | 5000     | 20000 
+2        | 102        | 202         | 302     | 402         | 1        | 45000        | 2000     | 10000 
+3        | 103        | 203         | 303     | 403         | 3        | 15000        | 500      | 4000  
+4        | 104        | 204         | 304     | 404         | 5        | 10000        | 300      | 2500  
+5        | 105        | 205         | 305     | 405         | 2        | 50000        | 1000     | 12000 
+6        | 101        | 202         | 301     | 402         | 1        | 60000        | 2500     | 10000 
+7        | 102        | 203         | 302     | 401         | 2        | 90000        | 3000     | 18000 
+8        | 103        | 204         | 303     | 404         | 4        | 20000        | 700      | 5000  
+9        | 104        | 205         | 304     | 403         | 3        | 6000         | 200      | 1500  
+10       | 105        | 201         | 305     | 405         | 1        | 25000        | 500      | 7000  
+(10 rows)
+
+-- Step 7: Verify relationships (JOIN)
+Sales_ID | Product_Name | Customer_Name | Month    | City      | Quantity | Sales_Amount | Profit
+---------+--------------+---------------+----------+-----------+----------+--------------+-------
+1        | Laptop       | Rahul Sharma  | January  | Mumbai    | 2        | 120000       | 20000 
+2        | Smartphone   | Priya Patel   | February | Delhi     | 1        | 45000        | 10000 
+3        | Headphones   | Amit Kumar    | March    | Bengaluru | 3        | 15000        | 4000  
+4        | Keyboard     | Sneha Joshi   | April    | Ahmedabad | 5        | 10000        | 2500  
+5        | Monitor      | Rohan Mehta   | May      | Kolkata   | 2        | 50000        | 12000 
+6        | Laptop       | Priya Patel   | January  | Delhi     | 1        | 60000        | 10000 
+7        | Smartphone   | Amit Kumar    | February | Mumbai    | 2        | 90000        | 18000 
+8        | Headphones   | Sneha Joshi   | March    | Ahmedabad | 4        | 20000        | 5000  
+9        | Keyboard     | Rohan Mehta   | April    | Bengaluru | 3        | 6000         | 1500  
+10       | Monitor      | Rahul Sharma  | May      | Kolkata   | 1        | 25000        | 7000  
+(10 rows)
+
+-- Query 1 : Total sales amount
+Total_Sales
+-----------
+441000     
+(1 rows)
+
+-- Query 2 : Product-wise sales
+Product_Name | Sales 
+-------------+-------
+Headphones   | 35000 
+Keyboard     | 16000 
+Laptop       | 180000
+Monitor      | 75000 
+Smartphone   | 135000
+(5 rows)
+
+-- Query 3 : Region-wise sales
+Region | Sales 
+-------+-------
+East   | 75000 
+North  | 105000
+South  | 21000 
+West   | 240000
+(4 rows)
+
+-- Query 4 : Monthly sales
+Month    | Sales 
+---------+-------
+April    | 16000 
+February | 135000
+January  | 180000
+March    | 35000 
+May      | 75000 
+(5 rows)
+
+-- Query 5 : Customer-wise purchases
+Customer_Name | Purchases
+--------------+----------
+Amit Kumar    | 105000   
+Priya Patel   | 105000   
+Rahul Sharma  | 145000   
+Rohan Mehta   | 56000    
+Sneha Joshi   | 30000    
+(5 rows)
+
+-- Query 6 : Highest-selling product (by quantity sold)
+Product_Name | Total_Quantity
+-------------+---------------
+Keyboard     | 8             
+(1 rows)
+
+-- Query 7 : City generating the highest revenue
+City   | Revenue
+-------+--------
+Mumbai | 210000 
+(1 rows)
+
+-- Query 8 : Total profit
+Total_Profit
+------------
+90000       
+(1 rows)

@@ -1,0 +1,5 @@
+,Age,Marks,Attendance_Percent,Study_Hours_Per_Week
+Age,1.0,0.29,0.106,0.146
+Marks,0.29,1.0,0.811,0.838
+Attendance_Percent,0.106,0.811,1.0,0.949
+Study_Hours_Per_Week,0.146,0.838,0.949,1.0

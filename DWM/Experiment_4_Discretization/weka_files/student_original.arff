@@ -1,0 +1,41 @@
+@relation discretization_student_dataset
+
+@attribute Student_ID numeric
+@attribute Age numeric
+@attribute Marks numeric
+@attribute Attendance_Percent numeric
+@attribute Study_Hours_Per_Week numeric
+@attribute Department {CSE,IT,ECE}
+
+@data
+
+1,18,35,65,5,CSE
+2,19,42,70,6,IT
+3,20,48,72,7,CSE
+4,18,51,75,8,ECE
+5,21,56,78,9,IT
+6,19,61,80,10,CSE
+7,20,65,82,11,ECE
+8,22,69,85,12,CSE
+9,18,72,88,13,IT
+10,21,76,90,14,ECE
+11,19,81,92,15,CSE
+12,20,85,95,16,IT
+13,23,91,68,6,ECE
+14,18,44,73,8,CSE
+15,22,58,77,10,IT
+16,21,63,81,12,ECE
+17,19,71,84,14,CSE
+18,20,78,87,16,IT
+19,24,88,91,18,ECE
+20,18,94,94,20,CSE
+21,21,39,69,7,IT
+22,22,47,74,9,ECE
+23,19,53,79,11,CSE
+24,20,67,83,13,IT
+25,23,74,86,15,ECE
+26,18,83,89,17,CSE
+27,22,89,93,19,IT
+28,21,96,96,21,ECE
+29,19,55,71,8,CSE
+30,20,70,76,12,IT

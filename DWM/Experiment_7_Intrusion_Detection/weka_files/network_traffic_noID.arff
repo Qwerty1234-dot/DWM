@@ -1,0 +1,36 @@
+@relation network_traffic_dataset-weka.filters.unsupervised.attribute.Remove-R1
+
+@attribute Protocol {TCP,UDP}
+@attribute Duration numeric
+@attribute Src_Bytes numeric
+@attribute Dst_Bytes numeric
+@attribute Failed_Logins numeric
+@attribute Packets numeric
+@attribute Class {Normal,Intrusion}
+
+@data
+
+TCP,120,500,1500,0,2,Normal
+TCP,80,450,1200,0,3,Normal
+UDP,35,900,600,0,8,Normal
+TCP,150,600,1800,0,4,Normal
+UDP,45,700,500,0,7,Normal
+TCP,200,800,2200,0,5,Normal
+TCP,95,520,1400,0,3,Normal
+UDP,60,850,650,0,9,Normal
+TCP,175,620,1900,0,4,Normal
+TCP,110,480,1300,0,2,Normal
+UDP,40,950,550,0,10,Normal
+TCP,130,560,1600,0,4,Normal
+TCP,3,12000,50,8,60,Intrusion
+TCP,5,15000,40,12,75,Intrusion
+UDP,2,10000,20,10,90,Intrusion
+TCP,8,18000,70,15,85,Intrusion
+UDP,4,13000,30,9,70,Intrusion
+TCP,6,16000,60,11,80,Intrusion
+TCP,10,11000,80,7,65,Intrusion
+UDP,3,14000,25,13,88,Intrusion
+TCP,7,17000,55,14,82,Intrusion
+TCP,4,12500,45,9,72,Intrusion
+UDP,5,15500,35,12,78,Intrusion
+TCP,9,14500,65,10,68,Intrusion

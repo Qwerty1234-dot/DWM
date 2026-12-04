@@ -1,0 +1,36 @@
+@relation discretization_student_dataset-weka.filters.unsupervised.attribute.Remove-V-R3
+
+@attribute Marks numeric
+
+@data
+
+35
+42
+48
+51
+56
+61
+65
+69
+72
+76
+81
+85
+91
+44
+58
+63
+71
+78
+88
+94
+39
+47
+53
+67
+74
+83
+89
+96
+55
+70

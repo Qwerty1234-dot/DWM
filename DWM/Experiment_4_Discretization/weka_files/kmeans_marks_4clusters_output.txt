@@ -1,0 +1,35 @@
+WARNING: core mtj jar files are not available as resources to this classloader (sun.misc.Launcher$AppClassLoader@7852e922)
+
+kMeans
+======
+
+Number of iterations: 3
+Within cluster sum of squared errors: 0.20431484965212454
+
+Initial starting points (random):
+
+Cluster 0: 51
+Cluster 1: 69
+Cluster 2: 76
+Cluster 3: 96
+
+Missing values globally replaced with mean/mode
+
+Final cluster centroids:
+                         Cluster#
+Attribute    Full Data          0          1          2          3
+                (30.0)     (10.0)      (9.0)      (6.0)      (5.0)
+==================================================================
+Marks             66.7         47    66.2222       79.5       91.6
+
+
+
+
+=== Clustering stats for training data ===
+
+Clustered Instances
+0      10 ( 33%)
+1       9 ( 30%)
+2       6 ( 20%)
+3       5 ( 17%)
+

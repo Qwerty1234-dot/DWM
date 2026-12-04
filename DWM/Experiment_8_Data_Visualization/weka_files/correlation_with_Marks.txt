@@ -1,0 +1,24 @@
+Pearson correlation of each attribute with class = Marks
+
+
+
+=== Attribute Selection on all input data ===
+
+Search Method:
+	Attribute ranking.
+
+Attribute Evaluator (supervised, Class (numeric): 2 Marks):
+	Correlation Ranking Filter
+Ranked attributes:
+ 0.838  4 Study_Hours_Per_Week
+ 0.811  3 Attendance_Percent
+ 0.29   1 Age
+
+Selected attributes: 4,3,1 : 3
+
+Attribute summary statistics:
+
+Age                      min=18.0 max=24.0 mean=20.17 stdDev=1.70
+Marks                    min=35.0 max=96.0 mean=66.70 stdDev=17.35
+Attendance_Percent       min=65.0 max=96.0 mean=81.43 stdDev=8.92
+Study_Hours_Per_Week     min=5.0 max=21.0 mean=12.07 stdDev=4.40

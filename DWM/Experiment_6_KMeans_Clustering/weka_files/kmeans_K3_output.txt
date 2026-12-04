@@ -1,0 +1,45 @@
+FilteredClusterer using weka.clusterers.SimpleKMeans -init 0 -max-candidates 100 -periodic-pruning 10000 -min-density 2.0 -t1 -1.25 -t2 -1.0 -N 3 -A "weka.core.EuclideanDistance -R first-last" -I 500 -num-slots 1 -S 10 on data filtered through weka.filters.unsupervised.attribute.Remove -R 1
+
+Filtered Header
+@relation customer_dataset-weka.filters.unsupervised.attribute.Remove-R1
+
+@attribute Annual_Income numeric
+@attribute Spending_Score numeric
+
+@data
+
+
+Clusterer Model
+
+kMeans
+======
+
+Number of iterations: 3
+Within cluster sum of squared errors: 0.07564311375437749
+
+Initial starting points (random):
+
+Cluster 0: 95,20
+Cluster 1: 35,30
+Cluster 2: 88,30
+
+Missing values globally replaced with mean/mode
+
+Final cluster centroids:
+                              Cluster#
+Attribute         Full Data          0          1          2
+                     (12.0)      (4.0)      (4.0)      (4.0)
+============================================================
+Annual_Income          61.5      91.25       29.5      63.75
+Spending_Score      39.5833      25.75      24.25      68.75
+
+
+
+
+=== Clustering stats for training data ===
+
+Clustered Instances
+0       4 ( 33%)
+1       4 ( 33%)
+2       4 ( 33%)
+

@@ -1,0 +1,37 @@
+@relation network_traffic_dataset
+
+@attribute Record_ID {N01,N02,N03,N04,N05,N06,N07,N08,N09,N10,N11,N12,I01,I02,I03,I04,I05,I06,I07,I08,I09,I10,I11,I12}
+@attribute Protocol {TCP,UDP}
+@attribute Duration numeric
+@attribute Src_Bytes numeric
+@attribute Dst_Bytes numeric
+@attribute Failed_Logins numeric
+@attribute Packets numeric
+@attribute Class {Normal,Intrusion}
+
+@data
+
+N01,TCP,120,500,1500,0,2,Normal
+N02,TCP,80,450,1200,0,3,Normal
+N03,UDP,35,900,600,0,8,Normal
+N04,TCP,150,600,1800,0,4,Normal
+N05,UDP,45,700,500,0,7,Normal
+N06,TCP,200,800,2200,0,5,Normal
+N07,TCP,95,520,1400,0,3,Normal
+N08,UDP,60,850,650,0,9,Normal
+N09,TCP,175,620,1900,0,4,Normal
+N10,TCP,110,480,1300,0,2,Normal
+N11,UDP,40,950,550,0,10,Normal
+N12,TCP,130,560,1600,0,4,Normal
+I01,TCP,3,12000,50,8,60,Intrusion
+I02,TCP,5,15000,40,12,75,Intrusion
+I03,UDP,2,10000,20,10,90,Intrusion
+I04,TCP,8,18000,70,15,85,Intrusion
+I05,UDP,4,13000,30,9,70,Intrusion
+I06,TCP,6,16000,60,11,80,Intrusion
+I07,TCP,10,11000,80,7,65,Intrusion
+I08,UDP,3,14000,25,13,88,Intrusion
+I09,TCP,7,17000,55,14,82,Intrusion
+I10,TCP,4,12500,45,9,72,Intrusion
+I11,UDP,5,15500,35,12,78,Intrusion
+I12,TCP,9,14500,65,10,68,Intrusion

@@ -1,0 +1,40 @@
+@relation discretization_student_dataset-weka.filters.unsupervised.attribute.Remove-R1
+
+@attribute Age numeric
+@attribute Marks numeric
+@attribute Attendance_Percent numeric
+@attribute Study_Hours_Per_Week numeric
+@attribute Department {CSE,IT,ECE}
+
+@data
+
+18,35,65,5,CSE
+19,42,70,6,IT
+20,48,72,7,CSE
+18,51,75,8,ECE
+21,56,78,9,IT
+19,61,80,10,CSE
+20,65,82,11,ECE
+22,69,85,12,CSE
+18,72,88,13,IT
+21,76,90,14,ECE
+19,81,92,15,CSE
+20,85,95,16,IT
+23,91,68,6,ECE
+18,44,73,8,CSE
+22,58,77,10,IT
+21,63,81,12,ECE
+19,71,84,14,CSE
+20,78,87,16,IT
+24,88,91,18,ECE
+18,94,94,20,CSE
+21,39,69,7,IT
+22,47,74,9,ECE
+19,53,79,11,CSE
+20,67,83,13,IT
+23,74,86,15,ECE
+18,83,89,17,CSE
+22,89,93,19,IT
+21,96,96,21,ECE
+19,55,71,8,CSE
+20,70,76,12,IT

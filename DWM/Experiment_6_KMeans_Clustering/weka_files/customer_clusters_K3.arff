@@ -1,0 +1,21 @@
+@relation 'customer_dataset-weka.filters.unsupervised.attribute.AddCluster-Wweka.clusterers.SimpleKMeans -init 0 -max-candidates 100 -periodic-pruning 10000 -min-density 2.0 -t1 -1.25 -t2 -1.0 -N 3 -A \"weka.core.EuclideanDistance -R first-last\" -I 500 -num-slots 1 -S 10-I1'
+
+@attribute Customer_ID {C01,C02,C03,C04,C05,C06,C07,C08,C09,C10,C11,C12}
+@attribute Annual_Income numeric
+@attribute Spending_Score numeric
+@attribute cluster {cluster1,cluster2,cluster3}
+
+@data
+
+C01,25,20,cluster2
+C02,28,25,cluster2
+C03,30,22,cluster2
+C04,35,30,cluster2
+C05,60,65,cluster3
+C06,62,70,cluster3
+C07,65,72,cluster3
+C08,68,68,cluster3
+C09,90,25,cluster1
+C10,95,20,cluster1
+C11,88,30,cluster1
+C12,92,28,cluster1
