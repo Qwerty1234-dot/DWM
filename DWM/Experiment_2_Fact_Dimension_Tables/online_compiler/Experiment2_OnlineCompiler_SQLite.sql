@@ -1,0 +1,118 @@
+-- Experiment 2 : Fact and Dimension tables - GlobalGadgets Data Warehouse
+-- VERSION FOR ONLINE COMPILERS (CodeChef SQL online compiler = SQLite 3.46) - tested there.
+-- Differences from the MySQL script: no CREATE DATABASE / USE (the compiler gives a fresh empty database on every run).
+-- HOW TO USE: copy the whole file into the compiler and press Run.
+-- The compiler prints the result of every SELECT one after another WITHOUT column names,
+-- so a label like 'STEP 3: SLICE' is printed before each result to tell them apart.
+
+-- Step 1: Database - not needed here (fresh database every run)
+PRAGMA foreign_keys = ON;   -- make SQLite enforce the foreign keys
+DROP TABLE IF EXISTS Fact_Sales;
+DROP TABLE IF EXISTS Dim_Product;
+DROP TABLE IF EXISTS Dim_Customer;
+DROP TABLE IF EXISTS Dim_Time;
+DROP TABLE IF EXISTS Dim_Location;
+
+-- Step 2/3/4: Create dimension tables, fact table and insert records
+CREATE TABLE Dim_Product (
+   Product_ID INT PRIMARY KEY,
+   Product_Name VARCHAR(100),
+   Category VARCHAR(50),
+   Brand VARCHAR(50)
+);
+
+CREATE TABLE Dim_Customer (
+   Customer_ID INT PRIMARY KEY,
+   Customer_Name VARCHAR(100),
+   Gender VARCHAR(10),
+   Age INT
+);
+
+CREATE TABLE Dim_Time (
+   Time_ID INT PRIMARY KEY,
+   Date DATE,
+   Month VARCHAR(20),
+   Quarter VARCHAR(10),
+   Year INT
+);
+
+CREATE TABLE Dim_Location (
+   Location_ID INT PRIMARY KEY,
+   City VARCHAR(50),
+   State VARCHAR(50),
+   Region VARCHAR(50)
+);
+
+-- Step 3: Fact table
+CREATE TABLE Fact_Sales (
+  Sales_ID INT PRIMARY KEY,
+  Product_ID INT,
+  Customer_ID INT,
+  Time_ID INT,
+  Location_ID INT,
+  Quantity INT,
+  Sales_Amount DECIMAL(10,2),
+  Discount DECIMAL(10,2),
+  Profit DECIMAL(10,2),
+  FOREIGN KEY(Product_ID) REFERENCES Dim_Product(Product_ID),
+  FOREIGN KEY(Customer_ID) REFERENCES Dim_Customer(Customer_ID),
+  FOREIGN KEY(Time_ID) REFERENCES Dim_Time(Time_ID),
+  FOREIGN KEY(Location_ID) REFERENCES Dim_Location(Location_ID)
+);
+
+-- Step 4: Insert records
+INSERT INTO Dim_Product VALUES
+(101,'Laptop','Electronics','Dell'),
+(102,'Smartphone','Electronics','Samsung'),
+(103,'Headphones','Accessories','Sony'),
+(104,'Keyboard','Accessories','Logitech'),
+(105,'Monitor','Electronics','LG');
+
+INSERT INTO Dim_Customer VALUES
+(201,'Rahul Sharma','Male',24),
+(202,'Priya Patel','Female',28),
+(203,'Amit Kumar','Male',31),
+(204,'Sneha Joshi','Female',26),
+(205,'Rohan Mehta','Male',35);
+
+INSERT INTO Dim_Time VALUES
+(301,'2026-01-15','January','Q1',2026),
+(302,'2026-02-10','February','Q1',2026),
+(303,'2026-03-12','March','Q1',2026),
+(304,'2026-04-20','April','Q2',2026),
+(305,'2026-05-25','May','Q2',2026);
+
+INSERT INTO Dim_Location VALUES
+(401,'Mumbai','Maharashtra','West'),
+(402,'Delhi','Delhi','North'),
+(403,'Bengaluru','Karnataka','South'),
+(404,'Ahmedabad','Gujarat','West'),
+(405,'Kolkata','West Bengal','East');
+
+INSERT INTO Fact_Sales VALUES
+(1,101,201,301,401,2,120000,5000,20000),
+(2,102,202,302,402,1,45000,2000,10000),
+(3,103,203,303,403,3,15000,500,4000),
+(4,104,204,304,404,5,10000,300,2500),
+(5,105,205,305,405,2,50000,1000,12000),
+(6,101,202,301,402,1,60000,2500,10000),
+(7,102,203,302,401,2,90000,3000,18000),
+(8,103,204,303,404,4,20000,700,5000),
+(9,104,205,304,403,3,6000,200,1500),
+(10,105,201,305,405,1,25000,500,7000);
+
+-- Step 5 and 6: Display all tables
+SELECT '--- STEP 5/6: Dim_Product ---';
+SELECT * FROM Dim_Product;
+
+SELECT '--- STEP 5/6: Dim_Customer ---';
+SELECT * FROM Dim_Customer;
+
+SELECT '--- STEP 5/6: Dim_Time ---';
+SELECT * FROM Dim_Time;
+
+SELECT '--- STEP 5/6: Dim_Location ---';
+SELECT * FROM Dim_Location;
+
+SELECT '--- STEP 5/6: Fact_Sales (fact table) ---';
+SELECT * FROM Fact_Sales;
